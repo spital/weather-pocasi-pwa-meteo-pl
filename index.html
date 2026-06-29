@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Počasí — meteogram</title>
+    <meta
+      name="description"
+      content="Rychlé spuštění meteogramu z meteo.pl podle GPS nebo uložených míst. Mobilní PWA."
+    />
+    <meta name="theme-color" content="#0b1026" />
+
+    <!-- iOS / installable web-app -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Počasí" />
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png" />
+
+    <!-- Critical CSS: paint the night sky immediately, no white flash while JS loads -->
+    <style>
+      :root { color-scheme: dark; }
+      html, body { margin: 0; height: 100%; background: #0b1026; }
+      body {
+        font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overscroll-behavior: none;
+      }
+      #root { min-height: 100dvh; }
+      .boot {
+        position: fixed; inset: 0; display: grid; place-items: center;
+        background:
+          radial-gradient(120% 90% at 50% -10%, #1b2452 0%, #0b1026 55%, #05060f 100%);
+      }
+      .boot__dot {
+        width: 54px; height: 54px; border-radius: 999px;
+        background: radial-gradient(circle at 35% 30%, #fff3c4, #ffd66b 45%, #f4a23c 75%, #b9722a);
+        box-shadow: 0 0 60px 8px rgba(255, 196, 90, 0.55);
+        animation: bootpulse 1.4s ease-in-out infinite;
+      }
+      @keyframes bootpulse {
+        0%, 100% { transform: scale(0.85); opacity: 0.75; }
+        50% { transform: scale(1.05); opacity: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot" aria-hidden="true"><div class="boot__dot"></div></div>
+    </div>
+
+    <noscript>
+      <div style="padding:24px;color:#e7ecff;font-family:system-ui,sans-serif;line-height:1.7">
+        <h1 style="font-size:22px">Počasí — meteogram</h1>
+        <p>Tato aplikace potřebuje JavaScript. Bez něj použijte přímé odkazy:</p>
+        <ul style="font-size:20px">
+          <li><a style="color:#7dd3fc" href="https://www.meteo.pl/um/php/mgram_search.php?lang=en&NALL=49.5938&EALL=17.2509">Olomouc</a></li>
+          <li><a style="color:#7dd3fc" href="https://www.meteo.pl/um/php/mgram_search.php?lang=en&NALL=50.0755&EALL=14.4378">Praha</a></li>
+          <li><a style="color:#7dd3fc" href="https://www.meteo.pl/um/php/mgram_search.php?lang=en&NALL=49.1951&EALL=16.6068">Brno</a></li>
+        </ul>
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

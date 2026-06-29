@@ -1,0 +1,13 @@
+# dependencies & build output
+node_modules/
+dist/
+tests/shots/
+
+# local environment (real deployment URL) — never commit
+.env.local
+.env.*.local
+
+# misc
+*.log
+.DS_Store
+
